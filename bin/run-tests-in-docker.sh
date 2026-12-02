@@ -16,7 +16,7 @@
 set -e
 
 # Build the Docker image
-docker build --rm -t exercism/python-analyzer .
+docker build --build-arg REQUIREMENTS_FILE=dev-requirements.txt -t exercism/python-analyzer .
 
 # Run the Docker image using the settings mimicking the production environment
 docker run \
@@ -27,4 +27,5 @@ docker run \
     --mount type=tmpfs,dst=/tmp \
     --workdir /opt/analyzer \
     --entrypoint pytest \
-    exercism/python-analyzer -vv  --disable-warnings
+    exercism/python-analyzer -v --disable-warnings
+
