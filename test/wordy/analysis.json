@@ -32,7 +32,7 @@
             "params": {
                 "lineno": "9",
                 "code": "R1720 no-else-raise",
-                "message": "Unnecessary \"elif\" after \"raise\", remove the leading \"el\" from \"elif",
+                "message": "Unnecessary \"elif\" after \"raise\", replace only that \"elif\" with \"if",
                 "bad_code": "Instead of: \n```python\ndef integer_sum(a: int, b: int) -> int:\n    if not (isinstance(a, int) and isinstance(b, int)):  # [no-else-raise]\n        raise ValueError(\"Function supports only integer parameters.\")\n    else:\n        return a + b\n```\n\n",
                 "good_code": "Try: \n```python\ndef integer_sum(a: int, b: int) -> int:\n    if not (isinstance(a, int) and isinstance(b, int)):\n        raise ValueError(\"Function supports only integer parameters.\")\n    return a + b\n```\n\n",
                 "related_info": null,
