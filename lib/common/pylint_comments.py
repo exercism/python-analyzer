@@ -41,7 +41,8 @@ def generate_pylint_comments(in_path, pylint_spec='/opt/analyzer/lib/common/.pyl
     reporter = TextReporter(pylint_output)
     template = '--msg-template="{category}, {line}, {msg_id} {symbol}, {msg}"'
     rcfile = f'--rcfile={pylint_spec}'
-    cmnd_line_options = [f"{str(in_path)}", rcfile, "--score=n", f"{template}"]
+    jobs="--jobs=1"
+    cmnd_line_options = [f"{str(in_path)}", rcfile, jobs, "--persistent=n", "--score=n", f"{template}"]
     messages_path = '/opt/analyzer/lib/common/pylint_data/messages'
 
     Run(cmnd_line_options, reporter=reporter, exit=False)
