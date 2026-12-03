@@ -26,7 +26,7 @@ if [ -z "$1" ] || [ -z "$2" ] || [ -z "$3" ]; then
 fi
 
 # build docker image
-docker build --rm --no-cache -t python-analyzer .
+docker build --rm -t python-analyzer .
 
 # Create output directory if it doesn't exist
 output_dir="$3"

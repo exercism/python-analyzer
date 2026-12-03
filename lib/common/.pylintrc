@@ -1,11 +1,10 @@
 [MAIN]
-
+jobs=1
 analyse-fallback-blocks=no
 clear-cache-post-run=yes
 extension-pkg-allow-list=
 extension-pkg-whitelist=
 ignore=third_party
-jobs=4
 limit-inference-results=100
 unsafe-load-any-extension=no
 persistent=no
